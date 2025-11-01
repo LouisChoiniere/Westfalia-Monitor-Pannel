@@ -1,0 +1,23 @@
+#pragma once
+
+// Refresh parameters
+#define FULL_REFRESH_DELAY_MS 3 * 1000     // 3 seconds
+#define FALIURE_REFRESH_DELAY_MS 3 * 1000  // 3 seconds
+
+#define HYSTERESIS_WATER_LEVEL_PERCENTAGE 5.0
+#define HYSTERESIS_VOLTAGE 0.1
+#define HYSTERESIS_TEMPERATURE 1.0
+
+#define LOW_WATER_LEVEL_THRESHOLD 20.0
+#define LOW_VOLTAGE_THRESHOLD 11.5
+
+#define FALIURE_VOLTAGE_THRESHOLD 2.0
+#define FALIURE_TEMPERATURE_THRESHOLD 0.0
+
+// Message strings
+const char* FAILIURE_VOLTAGE_MSG[] = {
+    "!! LOW VOLTAGE !!",
+    "GOING TO SLEEP"};
+const char* FAILIURE_TEMPERATURE_MSG[] = {
+    "!! LOW TEMP !!",
+    "GOING TO SLEEP"};
