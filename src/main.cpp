@@ -9,8 +9,9 @@
 #include "programConfig.h"
 #include "render.h"
 
+
 // Sensor configuration
-#define DHTPIN 2
+#define DHTPIN PB6
 #define DHTTYPE DHT22
 
 // Global objects
@@ -21,14 +22,14 @@ CurrentValues oldValues;
 Layout layout(&currentValues);
 
 // Macros
-#define IS_FALIURE                                                                                                      \
-    ((currentValues.MainVoltage < FALIURE_VOLTAGE_THRESHOLD && currentValues.AuxVoltage < FALIURE_VOLTAGE_THRESHOLD) || \
+#define IS_FALIURE                                             \
+    ((currentValues.MainVoltage < FALIURE_VOLTAGE_THRESHOLD && \
+      currentValues.AuxVoltage < FALIURE_VOLTAGE_THRESHOLD) || \
      currentValues.Temperature < FALIURE_TEMPERATURE_THRESHOLD)
 
 // Functions
 void getSensorReadings();
 
-// Arduino setup function
 void setup() {
     Serial.begin(115200);
     dht.begin();
@@ -43,16 +44,11 @@ void setup() {
     }
 }
 
-// Arduino main loop function
 void loop() {
-    delay(FULL_REFRESH_DELAY_MS);
-
     getSensorReadings();
 
     if (IS_FALIURE) {
-        FaliureReason faliureReason = (currentValues.Temperature < FALIURE_TEMPERATURE_THRESHOLD)
-                                          ? FaliureReason::TEMPERATURE
-                                          : FaliureReason::VOLTAGE;
+        FaliureReason faliureReason = (currentValues.Temperature < FALIURE_TEMPERATURE_THRESHOLD) ? FaliureReason::TEMPERATURE : FaliureReason::VOLTAGE;
         renderFaliure(faliureReason);
 
         // Stay in failure state until resolved
@@ -68,6 +64,8 @@ void loop() {
         layout.ApplyLayout();
         render(&layout);
     }
+
+    delay(FULL_REFRESH_DELAY_MS);
 }
 
 /*!

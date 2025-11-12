@@ -10,10 +10,20 @@
 #include "Layout.h"
 #include "programConfig.h"
 
+#ifdef WEMOSDIMINI
 #define CS_PIN (15)
 #define BUSY_PIN (16)
 #define RES_PIN (5)
 #define DC_PIN (4)
+#endif
+
+#ifdef WEACT_STM32G0B1CBTX
+#include "variant_generic.h"
+#define CS_PIN (PIN_SPI_SS)
+#define BUSY_PIN (PB3)
+#define RES_PIN (PB4)
+#define DC_PIN (PB5)
+#endif
 
 GxEPD2_3C<GxEPD2_290_C90c, GxEPD2_290_C90c::HEIGHT> display(GxEPD2_290_C90c(/*CS=5*/ CS_PIN, /*DC=*/DC_PIN, /*RES=*/RES_PIN, /*BUSY=*/BUSY_PIN));  // GDEM029C90 128x296, SSD1680
 

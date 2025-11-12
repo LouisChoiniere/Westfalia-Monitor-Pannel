@@ -1,0 +1,27 @@
+{
+  "name": "WeAct STM32G0B1CBT6",
+  "vendor": "WeActStudio",
+  "url": "https://github.com/WeActStudio/WeActStudio.STM32G0B1CoreBoard",
+  "build": {
+    "core": "stm32",
+    "cpu": "cortex-m0plus",
+    "extra_flags": "-DSTM32G0 -DSTM32G0xx -DSTM32G0B1xx",
+    "f_cpu": "64000000L",
+    "framework_extra_flags": {
+      "arduino": "-D__CORTEX_SC=0 -DARDUINO_GENERIC_G0B1CBTX"
+    },
+    "mcu": "STM32G0B1CBTx",
+    "product_line": "STM32G0B1xx",
+    "variant": "STM32G0xx/G0B1C(B-C-E)(T-U)_G0C1C(C-E)(T-U)"
+  },
+  "debug": {},
+  "frameworks": [
+    "arduino",
+    "stm32cube"
+  ],
+  "upload": {
+    "maximum_ram_size": 147456,
+    "maximum_size": 131072,
+    "protocol": "dfu"
+  }
+}

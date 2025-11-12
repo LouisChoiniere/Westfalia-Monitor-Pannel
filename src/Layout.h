@@ -1,12 +1,18 @@
 #pragma once
 
+#include <stdio.h>
+
 #include "CurrentValues.h"
 
-char* layout_lines[] = {
-    (char*)"Water Level : -- %",
-    (char*)"Main Volt : -.- V",
-    (char*)"Aux Volt  : -.- V",
-    (char*)"Temp : --.- °C"};
+
+constexpr size_t LINE_COUNT = 4;
+constexpr size_t LINE_LEN = 32;
+
+static char layout_lines[LINE_COUNT][LINE_LEN] = {
+    "Water Level : -- %",
+    "Main Volt : -.- V",
+    "Aux Volt  : -.- V",
+    "Temp : --.- °C"};
 
 class Layout {
    private:
@@ -33,17 +39,17 @@ Layout::Layout(CurrentValues* currentValues) {
 };
 
 void Layout::ApplyLayout() {
-    snprintf(layout_lines[0], 26, "Water Level : %.0f %%", currentValues->WaterLevelPercertage);
-    snprintf(layout_lines[1], 26, "Main Volt : %.1f V", currentValues->MainVoltage);
-    snprintf(layout_lines[2], 26, "Aux Volt  : %.1f V", currentValues->AuxVoltage);
+    snprintf(layout_lines[0], LINE_LEN, "Water Level : %.0f %%", currentValues->WaterLevelPercertage);
+    snprintf(layout_lines[1], LINE_LEN, "Main Volt : %.1f V", currentValues->MainVoltage);
+    snprintf(layout_lines[2], LINE_LEN, "Aux Volt  : %.1f V", currentValues->AuxVoltage);
 
     if (tempInCelsius)
-        snprintf(layout_lines[3], 26,
+        snprintf(layout_lines[3], LINE_LEN,
                  "Temp : %.1f \xC2\xB0"
                  "C",
                  currentValues->Temperature);
     else
-        snprintf(layout_lines[3], 26,
+        snprintf(layout_lines[3], LINE_LEN,
                  "Temp : %.1f \xC2\xB0"
                  "F",
                  currentValues->Temperature * 9.0 / 5.0 + 32.0);
