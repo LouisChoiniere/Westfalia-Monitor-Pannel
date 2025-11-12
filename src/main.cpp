@@ -5,6 +5,7 @@
 
 #include "CurrentValues.h"
 #include "Layout.h"
+#include "hardwareConfig.h"
 #include "pinConfig.h"
 #include "programConfig.h"
 #include "render.h"
@@ -89,10 +90,32 @@ void getSensorReadings() {
     }
 
     int rawMainVoltage = analogRead(PIN_MAIN_VOLTAGE);
-    float mainVoltage = rawMainVoltage * (3.3f / 1023.0f);
+    float mainVoltage = rawMainVoltage * (3.3f / 1023.0f) * MAIN_VOLTAGE_DIVIDER_RATIO;
     currentValues.MainVoltage = mainVoltage;
 
     int rawAuxVoltage = analogRead(PIN_AUX_VOLTAGE);
-    float auxVoltage = rawAuxVoltage * (3.3f / 1023.0f);
+    float auxVoltage = rawAuxVoltage * (3.3f / 1023.0f) * AUX_VOLTAGE_DIVIDER_RATIO;
     currentValues.AuxVoltage = auxVoltage;
+
+    int rawWaterLevel = analogRead(PIN_WATER_LEVEL);
+    float waterLevelVoltage = rawWaterLevel * (3.3f / 1023.0f);
+    // Prevent division by zero and open circuit check
+    // Equivalent to floatResistance being greater than 2.3 MOhm
+    if (waterLevelVoltage <= 0.5f) {
+        currentValues.WaterLevelPercertage = -1.0f;  // Open circuit or error
+    } else {
+        // Calculate float resistance
+        float floatResistance = (WATER_LEVEL_DIVIDER_VOLTAGE_TOP * WATER_LEVEL_DIVIDER_RESISTOR_BOTTOM / waterLevelVoltage) - WATER_LEVEL_DIVIDER_RESISTOR_BOTTOM;
+
+        // Map float resistance to percentage: 0Ohm -> 100%, 1MOhm -> 0%
+        float floatPercentage = (1.0f - (floatResistance / 1000000.0f)) * 100.0f;
+
+        // Clamp percentage to 0-100%
+        floatPercentage = constrain(floatPercentage, 0.0f, 100.0f);
+
+        // Round to nearest 5%
+        floatPercentage = round(floatPercentage / 5.0f) * 5.0f;
+
+        currentValues.WaterLevelPercertage = floatPercentage;
+    }
 }
